@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Times Table</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background-color: #f3f0ff;
+            margin: 0;
+            padding: 40px;
+        }
+        .container{
+            background-color: white;
+            padding: 30px;
+            width: 80%;
+            max-width: 600px;
+            margin: 50px auto;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        h1, h2, h3{
+            text-align: center;
+            color: #5b21b6;
+            margin-bottom: 25px;
+        }
+        input{
+            padding: 12px;
+            margin: 10px 0;
+            width: 100%;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+        input:focus{
+            outline: none;
+            border: 2px solid #8b5cf6;
+        }
+        button{
+            display: block;
+            margin: 20px auto;
+            padding: 12px 25px;
+            background: #7c3aed;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        button:hover{
+            background: #5b21b6;
+            transform: scale(1.05);
+        }
+        #output{
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        #output div{
+            background: white;
+            border: 1px solid #ddd6fe;
+            padding: 20px;
+            margin: 10px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+            min-width: 180px;
+        }
+        #output h2{
+            color: #7c3aed;
+            text-align: center;
+            border-bottom: 2px solid #ede9fe;
+            padding-bottom: 10px;
+        }
+        #output p{
+            text-align: center;
+            padding: 6px;
+            margin: 5px;
+            background: #f5f3ff;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Times Table</h1>
+        <input type="number" id="inputA" placeholder="Enter the lowest number (A)">
+        <input type="number" id="inputB" placeholder="Enter the highest number (B)">
+
+        <button onclick="generate()">Generate</button>
+        <div id="output"></div>
+    </div>
+</body>
+</html>
+
+<script>
+    function generate(){
+        let a = Number(document.getElementById('inputA').value);
+        let b = Number(document.getElementById('inputB').value);
+
+        let output = document.getElementById('output');
+
+        if (document.getElementById('inputA').value == '' || document.getElementById('inputB').value == ''){
+            output.innerHTML = 'Please fill in both fields.';
+        }
+
+        else if(!Number.isInteger(a) || !Number.isInteger(b) || a<1 || b<1 || a>100 || b>100){
+            output.innerHTML = 'Enter whole numbers between 1 and 100.';
+        } 
+
+        else if (a>b){
+            output.innerHTML = 'A must be less than or equal to B.';
+        }
+
+        else{
+        let result = '';
+        for (let i= a; i<= b; i++){
+            result += "<div class= 'table-box'>";
+            result += "<h3>"+ i + "Times Table </h3>";
+
+            for (let j = 1; j<= 12; j++){
+                result += i + 'x' + j + '=' + (i*j) + '<br>';
+            }
+            result += '</div>';
+        }
+
+        output.innerHTML = result;
+    }
+}
+</script>

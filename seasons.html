@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Season Checker</title>
+
+    <style>
+        body{
+            font-family: Arial;
+            background: linear-gradient(135deg, #141e30, #243b55);
+            display: flex;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container{
+            background-color: white;
+            padding: 30px;
+            width: 305px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0,0.3);
+        }
+
+        h1{
+            color: #243b55;
+            margin-bottom: 10px;
+        }
+
+        p{
+            color: gray;
+            margin-bottom: 25px;
+        }
+
+        input{
+            width: 90%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            outline: none;
+            font-size: 15px;
+            margin-bottom: 15px;
+        }
+
+        input:focus{
+            border-color: #243b55;
+        }
+
+        button{
+            width: 100%;
+            padding: 13px;
+            background: linear-gradient(135deg, #243b55, #141e30);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover{
+            background: #42658a;
+            transform:translateY(-2px) ;
+        }
+
+        #result{
+            color: #243b55;
+            margin-top: 25px;
+            font-size: 23px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Season Checker</h1>
+        <input type="text" id="month" placeholder="Enter a month of the year">
+        <button onclick="checkSeason()">Submit</button>
+        <h2 id="result"></h2>
+    </div>
+    
+
+
+
+    <script>
+        function checkSeason() {
+            let month = document.getElementById('month').value.trim().toLowerCase();
+            let result = document.getElementById('result');
+
+            if (month === '') {
+                result.innerHTML = 'Please enter a month';
+            }
+            else if (month === 'september' || month === 'october' || month === 'november') {
+                result.innerHTML = 'Season is Autumn';
+            }
+            else if (month === 'december' || month === 'january' || month === 'february') {
+                result.innerHTML = 'Season is Winter';
+            }
+            else if (month === 'march' || month === 'april' || month === 'may') {
+                result.innerHTML = 'Season is Spring';
+            }
+            else if (month === 'june' || month === 'july' || month === 'august') {
+                result.innerHTML = 'Season is Summer';
+            }
+            else {
+                result.innerHTML = 'Please enter a valid month';
+            }
+        }
+    </script>
+</body>
+</html>
